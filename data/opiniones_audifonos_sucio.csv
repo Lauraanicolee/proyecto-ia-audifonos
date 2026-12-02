@@ -1,0 +1,121 @@
+id,producto,opinion,calificacion,fecha,sentimiento,tema_referencia
+1,Audifonos Bluetooth X1,La bateria dura muy bien para mi uso diario numero 1,5,02/02/2027,Positivo,bateria
+2,Audífonos Bluetooth X1,La bateria dura muy bien para mi uso diario numero 2,5,03/03/2027,Positivo,bateria
+3,AUDÍFONOS bluetooth X1,La bateria dura muy bien para mi uso diario numero 3,5,04/04/2027,Positivo,bateria
+4,Audífonos Bluetooth X1,  LA BATERIA DURA MUY BIEN PARA MI USO DIARIO NUMERO 4!!!  ,5,05/05/2027,Positivo,bateria
+5,Audifonos Bluetooth X1,la bateria dura muy bien para mi uso diario numero 5,5,06/06/2027,Positivo,bateria
+6,AUDÍFONOS bluetooth X1,La bateria dura muy bien para mi uso diario numero 6,5,07/07/2027,Positivo,bateria
+7,Audifonos Bluetooth X1,La bateria dura muy bien para mi uso diario numero 7,5,08/08/2027,Positivo,bateria
+8,Audífonos Bluetooth X1,  LA BATERIA DURA MUY BIEN PARA MI USO DIARIO NUMERO 8!!!  ,5,09/09/2027,Positivo,bateria
+9,AUDÍFONOS bluetooth X1,La bateria dura muy bien para mi uso diario numero 9,5,10/10/2027,Positivo,bateria
+10,Audífonos Bluetooth X1,la bateria dura muy bien para mi uso diario numero 10,5,11/11/2027,Positivo,bateria
+11,Audifonos Bluetooth X1,La bateria dura muy bien para mi uso diario numero 11,5,12/12/2027,Positivo,bateria
+12,AUDÍFONOS bluetooth X1,  LA BATERIA DURA MUY BIEN PARA MI USO DIARIO NUMERO 12!!!  ,5,13/01/2027,Positivo,bateria
+13,Audifonos Bluetooth X1,La bateria dura muy bien para mi uso diario numero 13,5,,Positivo,bateria
+14,Audífonos Bluetooth X1,La bateria dura muy bien para mi uso diario numero 14,5,15/03/2027,Positivo,bateria
+15,AUDÍFONOS bluetooth X1,la bateria rapido demasiado para mi gusto numero 15,2,16/04/2027,Negativo,bateria
+16,Audífonos Bluetooth X1,  LA BATERIA RAPIDO DEMASIADO PARA MI GUSTO NUMERO 16!!!  ,2,17/05/2027,Negativo,bateria
+17,Audifonos Bluetooth X1,La bateria rapido demasiado para mi gusto numero 17,2,18/06/2027,Negativo,
+18,AUDÍFONOS bluetooth X1,La bateria rapido demasiado para mi gusto numero 18,2,19/07/2027,Negativo,bateria
+19,Audifonos Bluetooth X1,La bateria rapido demasiado para mi gusto numero 19,,20/08/2027,Negativo,bateria
+20,Audífonos Bluetooth X1,  la bateria cumple de forma normal para mi uso numero 20!!!  ,3,21/09/2027,Neutral,bateria
+21,AUDÍFONOS bluetooth X1,La bateria cumple de forma normal para mi uso numero 21,3,22/10/2027,Neutral,bateria
+22,Audífonos Bluetooth X1,La bateria cumple de forma normal para mi uso numero 22,3,23/11/2027,Neutral,bateria
+23,Audifonos Bluetooth X1,La bateria cumple de forma normal para mi uso numero 23,3,24/12/2027,Neutral,bateria
+24,AUDÍFONOS bluetooth X1,  LA BATERIA CUMPLE DE FORMA NORMAL PARA MI USO NUMERO 24!!!  ,3,25/01/2027,Neutral,bateria
+25,Audifonos Bluetooth X1,el sonido suena muy bien para mi uso diario numero 1,5,26/02/2027,Positivo,sonido
+26,Audífonos Bluetooth X1,El sonido suena muy bien para mi uso diario numero 2,5,,Positivo,sonido
+27,AUDÍFONOS bluetooth X1,El sonido suena muy bien para mi uso diario numero 3,5,28/04/2027,Positivo,sonido
+28,Audífonos Bluetooth X1,  EL SONIDO SUENA MUY BIEN PARA MI USO DIARIO NUMERO 4!!!  ,5,01/05/2027,Positivo,sonido
+29,Audifonos Bluetooth X1,El sonido suena muy bien para mi uso diario numero 5,5,02/06/2027,Positivo,sonido
+30,AUDÍFONOS bluetooth X1,el sonido suena muy bien para mi uso diario numero 6,5,03/07/2027,Positivo,sonido
+31,Audifonos Bluetooth X1,El sonido suena muy bien para mi uso diario numero 7,5,04/08/2027,Positivo,sonido
+32,Audífonos Bluetooth X1,  EL SONIDO SUENA MUY BIEN PARA MI USO DIARIO NUMERO 8!!!  ,5,05/09/2027,Positivo,sonido
+33,AUDÍFONOS bluetooth X1,El sonido suena muy bien para mi uso diario numero 9,5,06/10/2027,Positivo,sonido
+34,Audífonos Bluetooth X1,El sonido suena muy bien para mi uso diario numero 10,5,07/11/2027,Positivo,
+35,Audifonos Bluetooth X1,el sonido suena muy bien para mi uso diario numero 11,5,08/12/2027,Positivo,sonido
+36,AUDÍFONOS bluetooth X1,  EL SONIDO SUENA MUY BIEN PARA MI USO DIARIO NUMERO 12!!!  ,5,09/01/2027,Positivo,sonido
+37,Audifonos Bluetooth X1,El sonido suena muy bien para mi uso diario numero 13,5,10/02/2027,Positivo,sonido
+38,Audífonos Bluetooth X1,El sonido suena muy bien para mi uso diario numero 14,,11/03/2027,Positivo,sonido
+39,AUDÍFONOS bluetooth X1,El sonido metalico demasiado para mi gusto numero 15,2,,Negativo,sonido
+40,Audífonos Bluetooth X1,  el sonido metalico demasiado para mi gusto numero 16!!!  ,2,13/05/2027,Negativo,sonido
+41,Audifonos Bluetooth X1,El sonido metalico demasiado para mi gusto numero 17,2,14/06/2027,Negativo,sonido
+42,AUDÍFONOS bluetooth X1,El sonido metalico demasiado para mi gusto numero 18,2,15/07/2027,Negativo,sonido
+43,Audifonos Bluetooth X1,El sonido metalico demasiado para mi gusto numero 19,2,16/08/2027,Negativo,sonido
+44,Audífonos Bluetooth X1,  EL SONIDO CUMPLE DE FORMA NORMAL PARA MI USO NUMERO 20!!!  ,3,17/09/2027,Neutral,sonido
+45,AUDÍFONOS bluetooth X1,el sonido cumple de forma normal para mi uso numero 21,3,18/10/2027,Neutral,sonido
+46,Audífonos Bluetooth X1,El sonido cumple de forma normal para mi uso numero 22,3,19/11/2027,Neutral,sonido
+47,Audifonos Bluetooth X1,El sonido cumple de forma normal para mi uso numero 23,3,20/12/2027,Neutral,sonido
+48,AUDÍFONOS bluetooth X1,  EL SONIDO CUMPLE DE FORMA NORMAL PARA MI USO NUMERO 24!!!  ,3,21/01/2027,Neutral,sonido
+49,Audifonos Bluetooth X1,La conexion funciona muy bien para mi uso diario numero 1,5,22/02/2027,Positivo,conectividad
+50,Audífonos Bluetooth X1,la conexion funciona muy bien para mi uso diario numero 2,5,23/03/2027,Positivo,conectividad
+51,AUDÍFONOS bluetooth X1,La conexion funciona muy bien para mi uso diario numero 3,5,24/04/2027,Positivo,
+52,Audífonos Bluetooth X1,  LA CONEXION FUNCIONA MUY BIEN PARA MI USO DIARIO NUMERO 4!!!  ,5,,Positivo,conectividad
+53,Audifonos Bluetooth X1,La conexion funciona muy bien para mi uso diario numero 5,5,26/06/2027,Positivo,conectividad
+54,AUDÍFONOS bluetooth X1,La conexion funciona muy bien para mi uso diario numero 6,5,27/07/2027,Positivo,conectividad
+55,Audifonos Bluetooth X1,la conexion funciona muy bien para mi uso diario numero 7,5,28/08/2027,Positivo,conectividad
+56,Audífonos Bluetooth X1,  LA CONEXION FUNCIONA MUY BIEN PARA MI USO DIARIO NUMERO 8!!!  ,5,01/09/2027,Positivo,conectividad
+57,AUDÍFONOS bluetooth X1,La conexion funciona muy bien para mi uso diario numero 9,,02/10/2027,Positivo,conectividad
+58,Audífonos Bluetooth X1,La conexion funciona muy bien para mi uso diario numero 10,5,03/11/2027,Positivo,conectividad
+59,Audifonos Bluetooth X1,La conexion funciona muy bien para mi uso diario numero 11,5,04/12/2027,Positivo,conectividad
+60,AUDÍFONOS bluetooth X1,  la conexion funciona muy bien para mi uso diario numero 12!!!  ,5,05/01/2027,Positivo,conectividad
+61,Audifonos Bluetooth X1,La conexion funciona muy bien para mi uso diario numero 13,5,06/02/2027,Positivo,conectividad
+62,Audífonos Bluetooth X1,La conexion funciona muy bien para mi uso diario numero 14,5,07/03/2027,Positivo,conectividad
+63,AUDÍFONOS bluetooth X1,La conexion falla demasiado para mi gusto numero 15,2,08/04/2027,Negativo,conectividad
+64,Audífonos Bluetooth X1,  LA CONEXION FALLA DEMASIADO PARA MI GUSTO NUMERO 16!!!  ,2,09/05/2027,Negativo,conectividad
+65,Audifonos Bluetooth X1,la conexion falla demasiado para mi gusto numero 17,2,,Negativo,conectividad
+66,AUDÍFONOS bluetooth X1,La conexion falla demasiado para mi gusto numero 18,2,11/07/2027,Negativo,conectividad
+67,Audifonos Bluetooth X1,La conexion falla demasiado para mi gusto numero 19,2,12/08/2027,Negativo,conectividad
+68,Audífonos Bluetooth X1,  LA CONEXION CUMPLE DE FORMA NORMAL PARA MI USO NUMERO 20!!!  ,3,13/09/2027,Neutral,
+69,AUDÍFONOS bluetooth X1,La conexion cumple de forma normal para mi uso numero 21,3,14/10/2027,Neutral,conectividad
+70,Audífonos Bluetooth X1,la conexion cumple de forma normal para mi uso numero 22,3,15/11/2027,Neutral,conectividad
+71,Audifonos Bluetooth X1,La conexion cumple de forma normal para mi uso numero 23,3,16/12/2027,Neutral,conectividad
+72,AUDÍFONOS bluetooth X1,  LA CONEXION CUMPLE DE FORMA NORMAL PARA MI USO NUMERO 24!!!  ,3,17/01/2027,Neutral,conectividad
+73,Audifonos Bluetooth X1,El ajuste resulta muy bien para mi uso diario numero 1,5,18/02/2027,Positivo,comodidad
+74,Audífonos Bluetooth X1,El ajuste resulta muy bien para mi uso diario numero 2,5,19/03/2027,Positivo,comodidad
+75,AUDÍFONOS bluetooth X1,el ajuste resulta muy bien para mi uso diario numero 3,5,20/04/2027,Positivo,comodidad
+76,Audífonos Bluetooth X1,  EL AJUSTE RESULTA MUY BIEN PARA MI USO DIARIO NUMERO 4!!!  ,,21/05/2027,Positivo,comodidad
+77,Audifonos Bluetooth X1,El ajuste resulta muy bien para mi uso diario numero 5,5,22/06/2027,Positivo,comodidad
+78,AUDÍFONOS bluetooth X1,El ajuste resulta muy bien para mi uso diario numero 6,5,,Positivo,comodidad
+79,Audifonos Bluetooth X1,El ajuste resulta muy bien para mi uso diario numero 7,5,24/08/2027,Positivo,comodidad
+80,Audífonos Bluetooth X1,  el ajuste resulta muy bien para mi uso diario numero 8!!!  ,5,25/09/2027,Positivo,comodidad
+81,AUDÍFONOS bluetooth X1,El ajuste resulta muy bien para mi uso diario numero 9,5,26/10/2027,Positivo,comodidad
+82,Audífonos Bluetooth X1,El ajuste resulta muy bien para mi uso diario numero 10,5,27/11/2027,Positivo,comodidad
+83,Audifonos Bluetooth X1,El ajuste resulta muy bien para mi uso diario numero 11,5,28/12/2027,Positivo,comodidad
+84,AUDÍFONOS bluetooth X1,  EL AJUSTE RESULTA MUY BIEN PARA MI USO DIARIO NUMERO 12!!!  ,5,01/01/2027,Positivo,comodidad
+85,Audifonos Bluetooth X1,el ajuste resulta muy bien para mi uso diario numero 13,5,02/02/2027,Positivo,
+86,Audífonos Bluetooth X1,El ajuste resulta muy bien para mi uso diario numero 14,5,03/03/2027,Positivo,comodidad
+87,AUDÍFONOS bluetooth X1,El ajuste apretado demasiado para mi gusto numero 15,2,04/04/2027,Negativo,comodidad
+88,Audífonos Bluetooth X1,  EL AJUSTE APRETADO DEMASIADO PARA MI GUSTO NUMERO 16!!!  ,2,05/05/2027,Negativo,comodidad
+89,Audifonos Bluetooth X1,El ajuste apretado demasiado para mi gusto numero 17,2,06/06/2027,Negativo,comodidad
+90,AUDÍFONOS bluetooth X1,el ajuste apretado demasiado para mi gusto numero 18,2,07/07/2027,Negativo,comodidad
+91,Audifonos Bluetooth X1,El ajuste apretado demasiado para mi gusto numero 19,2,,Negativo,comodidad
+92,Audífonos Bluetooth X1,  EL AJUSTE CUMPLE DE FORMA NORMAL PARA MI USO NUMERO 20!!!  ,3,09/09/2027,Neutral,comodidad
+93,AUDÍFONOS bluetooth X1,El ajuste cumple de forma normal para mi uso numero 21,3,10/10/2027,Neutral,comodidad
+94,Audífonos Bluetooth X1,El ajuste cumple de forma normal para mi uso numero 22,3,11/11/2027,Neutral,comodidad
+95,Audifonos Bluetooth X1,el ajuste cumple de forma normal para mi uso numero 23,,12/12/2027,Neutral,comodidad
+96,AUDÍFONOS bluetooth X1,  EL AJUSTE CUMPLE DE FORMA NORMAL PARA MI USO NUMERO 24!!!  ,3,13/01/2027,Neutral,comodidad
+97,Audifonos Bluetooth X1,El precio parece muy bien para mi uso diario numero 1,5,14/02/2027,Positivo,precio
+98,Audífonos Bluetooth X1,El precio parece muy bien para mi uso diario numero 2,5,15/03/2027,Positivo,precio
+99,AUDÍFONOS bluetooth X1,El precio parece muy bien para mi uso diario numero 3,5,16/04/2027,Positivo,precio
+100,Audífonos Bluetooth X1,  el precio parece muy bien para mi uso diario numero 4!!!  ,5,17/05/2027,Positivo,precio
+101,Audifonos Bluetooth X1,El precio parece muy bien para mi uso diario numero 5,5,18/06/2027,Positivo,precio
+102,AUDÍFONOS bluetooth X1,El precio parece muy bien para mi uso diario numero 6,5,19/07/2027,Positivo,
+103,Audifonos Bluetooth X1,El precio parece muy bien para mi uso diario numero 7,5,20/08/2027,Positivo,precio
+104,Audífonos Bluetooth X1,  EL PRECIO PARECE MUY BIEN PARA MI USO DIARIO NUMERO 8!!!  ,5,,Positivo,precio
+105,AUDÍFONOS bluetooth X1,el precio parece muy bien para mi uso diario numero 9,5,22/10/2027,Positivo,precio
+106,Audífonos Bluetooth X1,El precio parece muy bien para mi uso diario numero 10,5,23/11/2027,Positivo,precio
+107,Audifonos Bluetooth X1,El precio parece muy bien para mi uso diario numero 11,5,24/12/2027,Positivo,precio
+108,AUDÍFONOS bluetooth X1,  EL PRECIO PARECE MUY BIEN PARA MI USO DIARIO NUMERO 12!!!  ,5,25/01/2027,Positivo,precio
+109,Audifonos Bluetooth X1,El precio parece muy bien para mi uso diario numero 13,5,26/02/2027,Positivo,precio
+110,Audífonos Bluetooth X1,el precio parece muy bien para mi uso diario numero 14,5,27/03/2027,Positivo,precio
+111,AUDÍFONOS bluetooth X1,El precio caro demasiado para mi gusto numero 15,2,28/04/2027,Negativo,precio
+112,Audífonos Bluetooth X1,  EL PRECIO CARO DEMASIADO PARA MI GUSTO NUMERO 16!!!  ,2,01/05/2027,Negativo,precio
+113,Audifonos Bluetooth X1,El precio caro demasiado para mi gusto numero 17,2,02/06/2027,Negativo,precio
+114,AUDÍFONOS bluetooth X1,El precio caro demasiado para mi gusto numero 18,,03/07/2027,Negativo,precio
+115,Audifonos Bluetooth X1,el precio caro demasiado para mi gusto numero 19,2,04/08/2027,Negativo,precio
+116,Audífonos Bluetooth X1,  EL PRECIO CUMPLE DE FORMA NORMAL PARA MI USO NUMERO 20!!!  ,3,05/09/2027,Neutral,precio
+117,AUDÍFONOS bluetooth X1,El precio cumple de forma normal para mi uso numero 21,3,,Neutral,precio
+118,Audífonos Bluetooth X1,El precio cumple de forma normal para mi uso numero 22,3,07/11/2027,Neutral,precio
+119,Audifonos Bluetooth X1,El precio cumple de forma normal para mi uso numero 23,3,08/12/2027,Neutral,
+120,AUDÍFONOS bluetooth X1,  el precio cumple de forma normal para mi uso numero 24!!!  ,3,09/01/2027,Neutral,precio
