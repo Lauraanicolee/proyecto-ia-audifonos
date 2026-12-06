@@ -1,0 +1,14 @@
+# Tema y comportamiento de la interfaz (Streamlit lo lee al ejecutar desde la raíz del proyecto)
+[theme]
+base = "light"
+primaryColor = "#1F4E79"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6F8"
+textColor = "#1A2433"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
