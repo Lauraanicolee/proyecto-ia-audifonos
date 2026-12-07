@@ -11,6 +11,7 @@ Se ejecuta desde la raíz del proyecto con:
 Pestañas:
   Analizar    -> escribir una opinión y ver su sentimiento (y su grupo, cuando esté integrado)
   Evaluación  -> métrica con los 30 reservados, límite definido y estado
+  Grupos      -> clustering: grupos descubiertos, palabras, tamaños y calidad
   Datos       -> los dos conjuntos separados (90 y 30)
 
 Criterios de diseño: una acción principal por pantalla, lo esencial a la vista y el
@@ -28,6 +29,13 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from preprocesamiento import cargar_particiones, limpiar_texto  # noqa: E402
+from clustering import (  # noqa: E402
+    cargar_modelo_clustering,
+    cruzar_con_columna,
+    etiquetar,
+    figura_clusters,
+    resumen_clusters,
+)
 from sentimientos import (  # noqa: E402
     UMBRAL_ERROR,
     caracteristicas_lexico,
@@ -89,11 +97,20 @@ def cargar_recursos():
     return modelo, preparacion, prueba, evaluacion
 
 
+@st.cache_resource
+def cargar_recursos_clustering():
+    """Carga el modelo de clustering guardado y asigna grupo a los 90 y a los 30 (sin reentrenar)."""
+    modelo = cargar_modelo_clustering()
+    _, preparacion, prueba, _ = cargar_recursos()
+    return modelo, etiquetar(modelo, preparacion["texto_limpio"]), etiquetar(modelo, prueba["texto_limpio"])
+
+
 def obtener_cluster(texto):
     """
     Pide el grupo (cluster) a la parte de clustering (Persona 2).
     Contrato acordado: clustering.asignar_cluster(texto) devuelve un diccionario
-        {"cluster": int, "tema": str, "palabras": [str, ...]}
+        {"cluster": int | None, "tema": str, "palabras": [str, ...], "similitud": float}
+    "cluster" es None si el texto no tiene ninguna palabra que el clustering conozca.
     Mientras esa función no exista o no esté lista, devuelve None y la interfaz
     muestra "Pendiente de integración" en lugar de fallar.
     """
@@ -158,8 +175,18 @@ def mostrar_grupo(texto):
     grupo = obtener_cluster(texto)
     if grupo is None:
         st.markdown('<p class="nota">Pendiente de integración.</p>', unsafe_allow_html=True)
+    elif grupo["cluster"] is None:
+        st.markdown(
+            '<p class="nota">No se pudo ubicar en un grupo: el texto no usa palabras que el '
+            "agrupamiento conozca. Prueba describiendo qué tal suena, la batería, la comodidad…</p>",
+            unsafe_allow_html=True,
+        )
     else:
         st.markdown(f"**Grupo {grupo['cluster']}**: {html.escape(str(grupo['tema']))}")
+        st.markdown(
+            f'<p class="nota">Parecido al centro del grupo: {grupo["similitud"]} %</p>',
+            unsafe_allow_html=True,
+        )
         palabras = ", ".join(html.escape(str(p)) for p in grupo["palabras"])
         st.markdown(f'<p class="nota">Palabras representativas: {palabras}</p>', unsafe_allow_html=True)
 
@@ -195,7 +222,9 @@ except Exception as error:  # cualquier otro problema de carga: avisar sin cerra
     st.error(f"No se pudieron cargar los recursos: {error}")
     st.stop()
 
-pestana_analisis, pestana_eval, pestana_datos = st.tabs(["Analizar", "Evaluación", "Datos"])
+pestana_analisis, pestana_eval, pestana_grupos, pestana_datos = st.tabs(
+    ["Analizar", "Evaluación", "Grupos", "Datos"]
+)
 
 # Pestaña 1: analizar una opinión
 
@@ -277,9 +306,59 @@ with pestana_eval:
         else:
             st.dataframe(evaluacion["casos_mal_clasificados"])
 
+# ---------------------------------------------------------------------------
+# Pestaña 3: clustering (grupos de opiniones parecidas)
+# ---------------------------------------------------------------------------
+with pestana_grupos:
+    st.subheader("Grupos de opiniones parecidas")
+    try:
+        modelo_cl, grupos_90, grupos_30 = cargar_recursos_clustering()
+    except FileNotFoundError:
+        st.info("Aún no hay modelo de clustering. Ejecuta: python src/clustering.py")
+    except Exception as error:
+        st.error(f"No se pudo cargar el clustering: {error}")
+    else:
+        info = modelo_cl.info_clustering_
+        st.markdown(
+            f'<p class="nota aparte">K-Means descubrió {info["n_clusters"]} grupos usando solo el texto '
+            "de los 90 registros de preparación (sin mirar el sentimiento ni el tema). Los 30 reservados "
+            "solo se ubican en un grupo; no se usaron para ajustar nada.</p>",
+            unsafe_allow_html=True,
+        )
+        tabla = resumen_clusters(modelo_cl)
+        tabla["textos_reservados"] = [int((grupos_30 == g).sum()) for g in tabla["grupo"]]
+        tabla = tabla.rename(columns={
+            "grupo": "Grupo", "tema": "Tema", "textos": "Textos (90)",
+            "textos_reservados": "Textos (30)", "palabras_representativas": "Palabras representativas",
+        })
+        st.dataframe(
+            tabla[["Grupo", "Tema", "Textos (90)", "Textos (30)", "Palabras representativas"]],
+            hide_index=True,
+        )
+        st.pyplot(figura_clusters(modelo_cl, preparacion["texto_limpio"], marcar=prueba["texto_limpio"]))
 
-# Pestaña 3: los datos separados
+        with st.expander("Calidad del agrupamiento"):
+            c1, c2 = st.columns(2)
+            c1.metric("Estabilidad entre semillas", info["estabilidad_ari"])
+            c2.metric("Silueta (TF-IDF, coseno)", info["silueta_tfidf_coseno"])
+            st.markdown(
+                '<p class="nota">No existe una "respuesta correcta" en clustering, por eso no hay precisión. '
+                "La estabilidad (1 = siempre los mismos grupos al repetir con otra semilla) indica que los "
+                "grupos no son azar. La silueta es baja (cerca de 0 = grupos que se tocan): con 90 reseñas "
+                "cortas los temas se mezclan, y los grupos marcados «Mixto» lo reflejan.</p>",
+                unsafe_allow_html=True,
+            )
+        with st.expander("Qué hay dentro de cada grupo (solo para interpretar)"):
+            st.caption("Filas: grupo. Columnas: tema de referencia del dataset. No se usó para agrupar.")
+            st.dataframe(cruzar_con_columna(grupos_90, preparacion["tema_referencia"]))
+            elegido = st.selectbox("Ver opiniones de un grupo", sorted(modelo_cl.descripcion_))
+            st.dataframe(
+                preparacion.loc[grupos_90 == elegido, ["producto", "opinion"]], hide_index=True
+            )
 
+# ---------------------------------------------------------------------------
+# Pestaña 4: los datos separados
+# ---------------------------------------------------------------------------
 with pestana_datos:
     st.subheader("Dataset de 120 opiniones simuladas")
     st.markdown(

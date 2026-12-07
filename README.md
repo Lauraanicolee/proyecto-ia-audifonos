@@ -32,7 +32,18 @@ Desde la carpeta del proyecto, en PowerShell (Windows), ejecutar uno por uno:
 
 ```
 python -m venv venv
-venv\Scripts\activate
+```
+
+Windows:
+
+```bash
+venv\\Scripts\\activate  
+
+##Si falla, correr:
+Set-ExecutionPolicy -Scope Process RemoteSigned
+venv\\Scripts\\activate  
+
+```
 pip install -r requirements.txt
 python -c "import nltk; nltk.download('stopwords')"
 ```
