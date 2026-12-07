@@ -71,7 +71,12 @@ python -m venv venv
 Windows:
 
 ```bash
-venv\\Scripts\\activate
+venv\\Scripts\\activate  
+
+##Si falla, correr:
+Set-ExecutionPolicy -Scope Process RemoteSigned
+venv\\Scripts\\activate  
+
 pip install -r requirements.txt
 ```
 
