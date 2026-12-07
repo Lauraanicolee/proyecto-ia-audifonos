@@ -38,9 +38,9 @@ from sentimientos import (  # noqa: E402
 
 st.set_page_config(page_title="Opiniones sobre audífonos", layout="wide")
 
-# ---------------------------------------------------------------------------
+
 # Estilo: paleta sobria; el color solo se usa para sentimiento y estado
-# ---------------------------------------------------------------------------
+
 COLOR_SENTIMIENTO = {"Positivo": "#1F7A4D", "Neutral": "#5B6676", "Negativo": "#B3261E"}
 COLOR_APAGADO = "#B8C2CF"
 
@@ -75,9 +75,8 @@ EJEMPLOS = {
 }
 
 
-# ---------------------------------------------------------------------------
 # Carga de recursos (una sola vez; no se reentrena nada)
-# ---------------------------------------------------------------------------
+
 @st.cache_resource
 def cargar_recursos():
     """Carga el modelo guardado y los dos conjuntos; calcula la evaluación con los 30."""
@@ -105,9 +104,8 @@ def obtener_cluster(texto):
         return None
 
 
-# ---------------------------------------------------------------------------
 # Estado de la sesión: el texto escrito se conserva al repetir el análisis
-# ---------------------------------------------------------------------------
+
 if "texto" not in st.session_state:
     st.session_state["texto"] = ""
 
@@ -123,9 +121,8 @@ def limpiar_campo():
     st.session_state["ejemplo"] = None
 
 
-# ---------------------------------------------------------------------------
 # Piezas visuales
-# ---------------------------------------------------------------------------
+
 def mostrar_resultado(resultado):
     """Sentimiento y confianza en un bloque, y las tres probabilidades como barras."""
     sentimiento = resultado["sentimiento"]
@@ -180,10 +177,8 @@ def mostrar_detalle(texto):
             unsafe_allow_html=True,
         )
 
-
-# ---------------------------------------------------------------------------
 # Encabezado y carga
-# ---------------------------------------------------------------------------
+
 st.title("Análisis de opiniones sobre audífonos")
 st.markdown(
     '<p class="nota">Clasifica el sentimiento de una reseña y la ubica en un grupo de '
@@ -202,9 +197,8 @@ except Exception as error:  # cualquier otro problema de carga: avisar sin cerra
 
 pestana_analisis, pestana_eval, pestana_datos = st.tabs(["Analizar", "Evaluación", "Datos"])
 
-# ---------------------------------------------------------------------------
 # Pestaña 1: analizar una opinión
-# ---------------------------------------------------------------------------
+
 with pestana_analisis:
     izquierda, derecha = st.columns([5, 6], gap="large")
 
@@ -247,9 +241,8 @@ with pestana_analisis:
                 mostrar_grupo(texto)
                 mostrar_detalle(texto)
 
-# ---------------------------------------------------------------------------
+
 # Pestaña 2: evaluación con los 30 reservados
-# ---------------------------------------------------------------------------
 with pestana_eval:
     st.subheader("Evaluación con los 30 casos reservados")
     st.markdown(
@@ -284,9 +277,9 @@ with pestana_eval:
         else:
             st.dataframe(evaluacion["casos_mal_clasificados"])
 
-# ---------------------------------------------------------------------------
+
 # Pestaña 3: los datos separados
-# ---------------------------------------------------------------------------
+
 with pestana_datos:
     st.subheader("Dataset de 120 opiniones simuladas")
     st.markdown(
