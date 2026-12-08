@@ -22,7 +22,6 @@ y siempre acompañado de texto.
 import html
 import sys
 from pathlib import Path
-
 import streamlit as st
 
 # Para poder importar los módulos de la carpeta src/
@@ -227,8 +226,8 @@ except Exception as error:  # cualquier otro problema de carga: avisar sin cerra
     st.error(f"No se pudieron cargar los recursos: {error}")
     st.stop()
 
-pestana_analisis, pestana_eval, pestana_grupos, pestana_datos = st.tabs(
-    ["Analizar", "Evaluación", "Grupos", "Datos"]
+pestana_analisis, pestana_eval, pestana_grupos, pestana_datos, pestana_chat = st.tabs(
+    ["Analizar", "Evaluación", "Grupos", "Datos", "Chatbot"]
 )
 
 # ---------------------------------------------------------------------------
@@ -379,3 +378,21 @@ with pestana_datos:
     )
     tabla = preparacion if conjunto.startswith("Preparación") else prueba
     st.dataframe(tabla.drop(columns=["texto_limpio"]))
+
+# ---------------------------------------------------------------------------
+# Pestaña 5: Chatbot
+# ---------------------------------------------------------------------------
+
+from chatbot import ChatbotResenas
+
+@st.cache_resource
+def cargar_bot():
+    return ChatbotResenas()
+
+with pestana_chat:
+    if pregunta := st.chat_input("Pregunta sobre las reseñas"):
+        r = cargar_bot().responder(pregunta)
+        st.write(r["respuesta"])
+        for e in r["evidencia"]:
+            st.caption(f'{e["producto"]} · {e["sentimiento"]} · {e["calificacion"]}/5')
+            st.write(f'“{e["opinion"]}”')
