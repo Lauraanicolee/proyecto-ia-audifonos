@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-PERSONA 1 - Análisis de sentimientos (Positivo / Neutral / Negativo).
+Laura Vargas 1-23-2290 - Análisis de sentimientos (Positivo / Neutral / Negativo).
 
 Técnica: TF-IDF (representa cada opinión como números) + 4 características de un
 pequeño léxico de opinión con manejo de negación + Regresión Logística (aprende qué
@@ -32,27 +32,28 @@ from sklearn.preprocessing import FunctionTransformer
 
 from preprocesamiento import RAIZ, cargar_particiones, limpiar_texto, validar_entrada
 
-# ---------------------------------------------------------------------------
+
 # UMBRAL DE ERROR (definido ANTES de evaluar con los 30 reservados)
-# ---------------------------------------------------------------------------
+
 # Métrica: porcentaje de opiniones mal clasificadas en los 30 casos reservados.
 # Límite: 20 % (máximo 6 errores de 30).
 # Justificación: el modelo se entrena con solo 90 ejemplos y debe distinguir tres
 # clases (incluida la "Neutral", la más ambigua); cada error en 30 casos pesa
 # 3,3 puntos porcentuales. Un 20 % es exigente pero realista para este tamaño.
+
+
 UMBRAL_ERROR = 20.0  # porcentaje
 
 ETIQUETAS = ["Positivo", "Neutral", "Negativo"]
 RUTA_MODELO = RAIZ / "models" / "modelo_sentimientos.joblib"
 
-
-# ---------------------------------------------------------------------------
 # Léxico de opinión (vocabulario GENERAL del español, sin tildes)
-# ---------------------------------------------------------------------------
+
 # Con solo 90 ejemplos, el modelo no alcanza a aprender palabras de opinión que
 # aparecen pocas veces. Este léxico aporta conocimiento general del idioma. Es una
 # lista escrita a mano con palabras comunes de opinión; NO se extrajo de los 30
 # reservados. Debe poder explicarse en la defensa (criterio 7).
+
 PALABRAS_POSITIVAS = set("""
 bien buen buena buenas bueno buenos excelente excelentes perfecto perfectos perfecta
 increible genial mejor mejores comodo comodos comoda claro clara claros estable rapido
@@ -108,9 +109,8 @@ def caracteristicas_lexico(textos):
     return np.array(filas, dtype=float)
 
 
-# ---------------------------------------------------------------------------
 # Entrenamiento (solo con los 90)
-# ---------------------------------------------------------------------------
+
 def entrenar_sentimientos(X_train, y_train):
     """
     Entrena el clasificador de sentimientos.
@@ -147,10 +147,8 @@ def entrenar_sentimientos(X_train, y_train):
     }
     return modelo
 
-
-# ---------------------------------------------------------------------------
 # Evaluación final (SOLO con los 30 reservados, una vez)
-# ---------------------------------------------------------------------------
+
 def evaluar_sentimientos(modelo, X_test, y_test, textos_originales=None):
     """
     Calcula el porcentaje de casos mal clasificados con los 30 reservados y
@@ -189,9 +187,8 @@ def evaluar_sentimientos(modelo, X_test, y_test, textos_originales=None):
     }
 
 
-# ---------------------------------------------------------------------------
 # Predicción para la interfaz
-# ---------------------------------------------------------------------------
+
 def predecir_sentimiento(modelo, texto):
     """
     Recibe lo que escribió el usuario y devuelve el sentimiento con su confianza.
@@ -231,21 +228,17 @@ def pesos_lexico(modelo):
     return pd.DataFrame(pesos.round(2), index=modelo.classes_, columns=NOMBRES_CARACTERISTICAS_LEXICO)
 
 
-# ---------------------------------------------------------------------------
 # Guardar / cargar el modelo (la interfaz lo carga sin reentrenar)
-# ---------------------------------------------------------------------------
 def guardar_modelo(modelo, ruta=RUTA_MODELO):
     Path(ruta).parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(modelo, ruta)
-
 
 def cargar_modelo(ruta=RUTA_MODELO):
     return joblib.load(ruta)
 
 
-# ---------------------------------------------------------------------------
 # Ejecución desde la terminal
-# ---------------------------------------------------------------------------
+
 if __name__ == "__main__":
     preparacion, prueba = cargar_particiones()
 

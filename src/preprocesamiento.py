@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KDD - Etapa de PREPROCESAMIENTO (compartida por Persona 1 y Persona 2).
+KDD - Etapa de PREPROCESAMIENTO 
 
 Qué hace este módulo:
   1. Carga los CSV (el original sucio y los dos ya separados 90 / 30).
@@ -21,17 +21,15 @@ from pathlib import Path
 
 import pandas as pd
 
-# ---------------------------------------------------------------------------
 # Rutas (relativas a la raíz del proyecto, funcionan desde cualquier carpeta)
-# ---------------------------------------------------------------------------
 RAIZ = Path(__file__).resolve().parents[1]
 RUTA_ORIGINAL = RAIZ / "data" / "opiniones_audifonos_sucio.csv"
 RUTA_PREPARACION = RAIZ / "data" / "processed" / "preparacion_90.csv"
 RUTA_PRUEBA = RAIZ / "data" / "processed" / "prueba_30_reservada.csv"
 
-# ---------------------------------------------------------------------------
+
 # Valores permitidos y catálogo de productos
-# ---------------------------------------------------------------------------
+
 SENTIMIENTOS_VALIDOS = {"Positivo", "Neutral", "Negativo"}
 
 PRODUCTOS_CANONICOS = [
@@ -68,10 +66,8 @@ _STOPWORDS_RESPALDO = {
     "tienen", "mas", "pero", "muy", "sin", "no", "ni",
 }
 
-
-# ---------------------------------------------------------------------------
 # Funciones auxiliares de texto
-# ---------------------------------------------------------------------------
+
 def _quitar_tildes(texto):
     """Quita tildes y diéresis ('batería' -> 'bateria') pero conserva la ñ."""
     texto = texto.replace("ñ", "\x00").replace("Ñ", "\x01")
@@ -151,9 +147,8 @@ def _parsear_fecha(valor):
     return pd.NaT  # formato desconocido: se marca como faltante, no se inventa
 
 
-# ---------------------------------------------------------------------------
 # Carga e inspección
-# ---------------------------------------------------------------------------
+
 def cargar_datos(ruta=RUTA_ORIGINAL):
     """Carga un CSV tal cual, sin modificarlo (para inspeccionar el dato sucio)."""
     return pd.read_csv(ruta, encoding="utf-8")
@@ -181,9 +176,8 @@ def resumen_calidad(df):
     }
 
 
-# ---------------------------------------------------------------------------
 # Limpieza completa de un DataFrame
-# ---------------------------------------------------------------------------
+
 def limpiar_dataframe(df):
     """
     Aplica todas las reglas de limpieza y devuelve un DataFrame nuevo.
@@ -239,9 +233,8 @@ def cargar_particiones():
     return preparacion, prueba
 
 
-# ---------------------------------------------------------------------------
 # Validación de la entrada del usuario (la usa la interfaz)
-# ---------------------------------------------------------------------------
+
 MIN_CARACTERES = 10
 MAX_CARACTERES = 500
 
